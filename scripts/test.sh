@@ -98,6 +98,7 @@ setup_consumer() {
   cp "$ROOT/tests/package/violations.ts" "$CONSUMER/.pi/"
   cp "$ROOT/tests/package/violations.ts" "$CONSUMER/.agents/"
   git -C "$CONSUMER" init -q
+  printf 'node_modules\n' > "$CONSUMER/.gitignore"
 }
 
 # test_package <name> <biome_json> <command> <expected_message> [expected_count]
