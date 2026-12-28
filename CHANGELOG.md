@@ -1,5 +1,11 @@
 # @aliou/biome-plugins
 
+## 0.20.0
+
+### Minor Changes
+
+- 4d635ef: Add unsafe fixes to three rules: `no-reflect-apply` rewrites to `fn.apply(thisArg, args)`, `no-reflect-get` rewrites to `obj[key]`, and `no-left-border-accent` removes the flagged declaration. Apply with `biome lint --write --unsafe`. Raise the Biome peer dependency floor to 2.6.4 and update the changelog formatting.
+
 ## 0.19.0
 
 ### Minor Changes
@@ -54,6 +60,7 @@
 ### Minor Changes
 
 - 0e03f8d: Add eight plugins ported from [anti-slop](https://github.com/dmmulroy/anti-slop):
+
   - `no-chained-type-assertions`
   - `no-conditional-empty-object-spread`
   - `no-reflect-apply`
