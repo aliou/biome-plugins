@@ -1,5 +1,11 @@
 # @aliou/biome-plugins
 
+## 0.19.0
+
+### Minor Changes
+
+- 2b056fd: Move `no-js-import-extension` and `no-ts-import-extension` from the `recommended` preset to the `strict` preset. The `base` config no longer flags imports with file extensions; extend `configs/strict` to keep them enabled.
+
 ## 0.18.1
 
 ### Patch Changes
