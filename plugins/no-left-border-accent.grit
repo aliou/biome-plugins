@@ -6,6 +6,7 @@ pattern positive_px() { r".*[1-9][0-9]*px.*" }
 or {
   `$sel { $props }` where {
     $props <: contains `border-left: $val;` as $decl,
+    $decl => ``,
     $val <: r".*solid.*",
     not $sel <: r".*blockquote.*",
     not $props <: contains `border-top: $_;`,
@@ -15,6 +16,7 @@ or {
   },
   `$sel { $props }` where {
     $props <: contains `border-left-width: $w;` as $decl,
+    $decl => ``,
     $w <: positive_px(),
     $props <: contains `border: $_;`,
     register_diagnostic(span=$decl, message="Overriding `border-left-width` to thicken one side of a full `border` is an ad-hoc accent. Use the same width on all sides, or a `background` tint.", severity="warn")

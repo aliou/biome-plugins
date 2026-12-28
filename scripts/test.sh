@@ -243,10 +243,12 @@ test_pass "tests/pass/no-conditional-empty-object-spread.ts"
 
 log_all "--- no-reflect-apply ---"
 test_fail "tests/fail/no-reflect-apply.ts" "with a typed function call"
+test_fix "tests/fail/no-reflect-apply.ts" "tests/fixed/no-reflect-apply.ts"
 test_pass "tests/pass/no-reflect-apply.ts"
 
 log_all "--- no-reflect-get ---"
 test_fail "tests/fail/no-reflect-get.ts" "with typed property access"
+test_fix "tests/fail/no-reflect-get.ts" "tests/fixed/no-reflect-get.ts"
 test_pass "tests/pass/no-reflect-get.ts"
 
 log_all "--- no-runtime-typeof ---"
@@ -267,6 +269,7 @@ test_pass "tests/pass/no-unsafe-dictionary-type.ts"
 
 log_all "--- no-left-border-accent ---"
 test_fail "tests/fail/no-left-border-accent.css" "accent stripe"
+test_fix "tests/fail/no-left-border-accent.css" "tests/fixed/no-left-border-accent.css"
 test_pass "tests/pass/no-left-border-accent.css"
 
 log_all "--- no-pnpm-only-protocols ---"

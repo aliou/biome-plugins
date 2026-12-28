@@ -1,6 +1,6 @@
 ---
 name: setting-up-biome-plugins
-description: Adopts @aliou/biome-plugins in a project's biome.json. Use when extending its shared configs, enabling its presets or rules, scoping them to files, migrating from ./node_modules/.../*.grit plugin paths, or rewriting its suppression comments. Requires Biome 2.6 or later.
+description: Adopts @aliou/biome-plugins in a project's biome.json. Use when extending its shared configs, enabling its presets or rules, scoping them to files, migrating from ./node_modules/.../*.grit plugin paths, or rewriting its suppression comments. Requires Biome 2.6.4 or later.
 ---
 
 # Setting up @aliou/biome-plugins
@@ -69,6 +69,12 @@ Use the object form. Globs match relative to the `biome.json` that declares them
 ```
 
 `includes` narrows the files a plugin runs on. It cannot add files that `files.includes` or `linter.includes` exclude.
+
+## Fix and suppress
+
+Most rules only report. Five ship an unsafe fix, applied with `biome check --write --unsafe`: `no-js-import-extension` and `no-ts-import-extension` remove the import extension (needs `moduleResolution: "bundler"`), `no-reflect-apply` and `no-reflect-get` rewrite to direct calls or property access, and `no-left-border-accent` removes the flagged declaration. No rule ships a safe fix, so plain `biome check --write` changes nothing from these plugins.
+
+`biome lint --suppress` (Biome 2.6.9+) also works for plugin rules and writes the `// biome-ignore lint/plugin/@aliou/biome-plugins/<name>: ...` comment for you.
 
 ## Migrate from .grit paths
 
