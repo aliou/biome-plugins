@@ -27,7 +27,7 @@ Start from a config and keep only project-specific settings in `biome.json`:
 | Config | Use when |
 | --- | --- |
 | `configs/base` | Any TypeScript project. |
-| `configs/strict` | New projects, or projects that reject type escape hatches. |
+| `configs/strict` | New projects, or projects that reject type escape hatches or imports with file extensions. |
 | `configs/pi-coding-agent-extension` | [pi](https://pi.dev) extensions and packages. |
 
 Configs combine: `"extends": ["@aliou/biome-plugins/configs/strict", "@aliou/biome-plugins/configs/pi-coding-agent-extension"]`.

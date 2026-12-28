@@ -283,6 +283,9 @@ test_package "manifest exports every rule" "{\"plugins\":[${all_rules%,}]}" "ins
 test_package "presets/recommended" '{"plugins":["@aliou/biome-plugins/presets/recommended"]}' "lint --max-diagnostics=none violations.ts" "Emojis are not allowed" 1
 test_package "configs/base ignores .pi and .agents" '{"extends":["@aliou/biome-plugins/configs/base"]}' "lint --max-diagnostics=none ." "Emojis are not allowed" 2
 test_package "configs/strict" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Replace \`Reflect.get\`" 1
+test_package "configs/strict flags js import extensions" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Remove the .js extension" 1
+test_package "configs/strict flags ts import extensions" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Remove the .ts extension" 1
+test_package "presets/recommended does not flag import extensions" '{"plugins":["@aliou/biome-plugins/presets/recommended"]}' "lint --max-diagnostics=none violations.ts" "Remove the .js extension" 0
 test_package "configs/strict does not duplicate recommended" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Emojis are not allowed" 1
 test_package "configs/pi-coding-agent-extension" '{"extends":["@aliou/biome-plugins/configs/pi-coding-agent-extension"]}' "lint --max-diagnostics=none violations.ts" "Text must come from a runtime import" 1
 test_package "configs/strict + configs/pi-coding-agent-extension" '{"extends":["@aliou/biome-plugins/configs/strict","@aliou/biome-plugins/configs/pi-coding-agent-extension"]}' "inspect plugins" "enables 16 plugin rules" 1

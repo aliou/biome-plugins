@@ -64,8 +64,8 @@ A single rule entry is the rule name, without the `.grit` extension: `@aliou/bio
 
 | Preset | Use when |
 | --- | --- |
-| `presets/recommended` | Any TypeScript project with `moduleResolution: "bundler"`. |
-| `presets/strict` | Projects that reject type escape hatches. |
+| `presets/recommended` | Any TypeScript project. |
+| `presets/strict` | Projects that reject type escape hatches, or imports with file extensions (`moduleResolution: "bundler"`). |
 | `presets/schema` | Projects that parse all external input with a schema library. |
 | `presets/pi-coding-agent-extension` | [pi](https://pi.dev) extensions and packages. |
 | `presets/react` | React projects with a `cn()` helper. |

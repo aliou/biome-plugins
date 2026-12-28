@@ -45,12 +45,12 @@
         "no-empty-catch",
         "no-inline-imports",
         "no-inner-types",
-        "no-is-record",
-        "no-js-import-extension",
-        "no-ts-import-extension"
+        "no-is-record"
       ],
       "strict": [
         "no-chained-type-assertions",
+        "no-js-import-extension",
+        "no-ts-import-extension",
         "no-conditional-empty-object-spread",
         "no-reflect-apply",
         "no-reflect-get"
