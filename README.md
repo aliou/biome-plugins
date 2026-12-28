@@ -1,6 +1,6 @@
 # biome-plugins
 
-Custom Biome lint rules written as GritQL plugins, plus shared Biome configs that enable them. Requires Biome 2.6 or later.
+Custom Biome lint rules written as GritQL plugins, plus shared Biome configs that enable them. Requires Biome 2.6.4 or later.
 
 ## Install
 
@@ -84,6 +84,20 @@ To scope a rule or preset to some files, use the object form:
   ]
 }
 ```
+
+## Fix and suppress diagnostics
+
+Most rules only report. Some rules ship a fix, applied with `biome check --write` for safe fixes and `biome check --write --unsafe` for unsafe ones:
+
+| Rule | Fix | Kind |
+| --- | --- | --- |
+| `no-js-import-extension` | Removes the `.js` extension | unsafe |
+| `no-ts-import-extension` | Removes the `.ts` extension | unsafe |
+| `no-reflect-apply` | Rewrites `Reflect.apply(fn, thisArg, args)` to `fn.apply(thisArg, args)` | unsafe |
+| `no-reflect-get` | Rewrites `Reflect.get(obj, key)` to `obj[key]` | unsafe |
+| `no-left-border-accent` | Removes the flagged `border-left` / `border-left-width` declaration | unsafe |
+
+To suppress a diagnostic instead of fixing it, use `biome lint --suppress` (Biome 2.6.9+); it writes `// biome-ignore lint/plugin/@aliou/biome-plugins/<rule>: ...` comments for plugin rules.
 
 The fixes for the import extension rules need `moduleResolution: "bundler"` in `tsconfig.json`. Apply them with `biome lint --write --unsafe`.
 

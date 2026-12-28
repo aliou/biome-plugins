@@ -57,6 +57,7 @@ The replacement is built from captured metavariables. `let` bindings and string 
 
 - Metavariables inside string literals match part of the string: `` `foo("$x.js")` `` binds `$x` to `a` in `foo("a.js")`.
 - A regex binds its capturing groups to the variables after it: `$source <: r"^[\"'](.*)\.js[\"']$"($path)`, then `` $source => `"$path"` ``. `plugins/no-js-import-extension.grit` uses this.
+- Rewriting a captured node to the empty snippet (`$node =>`) deletes it. Use it to remove whole declarations, as in `plugins/no-left-border-accent.grit`.
 
 Mapping one identifier to an unrelated one still cannot be expressed.
 
