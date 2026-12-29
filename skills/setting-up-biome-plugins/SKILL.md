@@ -26,7 +26,7 @@ Start from a config and keep only project-specific settings in `biome.json`:
 
 | Config | Use when |
 | --- | --- |
-| `configs/base` | Any TypeScript project. |
+| `configs/base` | Any TypeScript project. Comments are banned except for Biome suppressions. |
 | `configs/strict` | New projects, or projects that reject type escape hatches or imports with file extensions. |
 | `configs/pi-coding-agent-extension` | [pi](https://pi.dev) extensions and packages. |
 

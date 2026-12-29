@@ -42,6 +42,7 @@
     "presets": {
       "recommended": [
         "no-buried-await",
+        "no-comments",
         "no-emojis",
         "no-empty-catch",
         "no-inline-imports",

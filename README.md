@@ -41,7 +41,7 @@ The package ships configs and presets, and they are not interchangeable:
 
 | Config | Contents |
 | --- | --- |
-| `configs/base` | Git ignore file, 2-space indent, Biome's recommended rules, organize imports, and the `recommended` preset. Skips `.pi/` and `.agents/`, and `pnpm-lock.yaml`/`pnpm-workspace.yaml`. Markdown: joins wrapped paragraphs into one line, formats YAML frontmatter and fenced code blocks. |
+| `configs/base` | Git ignore file, 2-space indent, Biome's recommended rules, organize imports, and the `recommended` preset. Bans comments except for Biome suppressions. Skips `.pi/` and `.agents/`, and `pnpm-lock.yaml`/`pnpm-workspace.yaml`. Markdown: joins wrapped paragraphs into one line, formats YAML frontmatter and fenced code blocks. |
 | `configs/strict` | `base` plus the `strict` preset. |
 | `configs/pi-coding-agent-extension` | `base` plus the `pi-coding-agent-extension` preset. For [pi](https://pi.dev) extensions. |
 
@@ -64,7 +64,7 @@ A single rule entry is the rule name, without its file extension: `@aliou/biome-
 
 | Preset | Use when |
 | --- | --- |
-| `presets/recommended` | Any TypeScript project. |
+| `presets/recommended` | Any TypeScript project. Bans comments except for Biome suppressions. |
 | `presets/strict` | Projects that reject type escape hatches, or imports with file extensions (`moduleResolution: "bundler"`). |
 | `presets/schema` | Projects that parse all external input with a schema library. |
 | `presets/pi-coding-agent-extension` | [pi](https://pi.dev) extensions and packages. |
