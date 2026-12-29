@@ -1,6 +1,6 @@
 {
   "name": "@aliou/biome-plugins",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Custom Biome plugins and shared configs",
   "license": "MIT",
   "keywords": [

@@ -1,5 +1,12 @@
 # @aliou/biome-plugins
 
+## 0.21.0
+
+### Minor Changes
+
+- e629553: Enable the `no-comments` rule in the `recommended` preset.
+- 64dbc63: Add the `no-comments` rule.
+
 ## 0.20.0
 
 ### Minor Changes
