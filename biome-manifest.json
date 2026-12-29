@@ -7,6 +7,7 @@
       {
         "no-chained-type-assertions": "./plugins/no-chained-type-assertions.grit"
       },
+      { "no-comments": "./plugins/no-comments.ts" },
       {
         "no-conditional-empty-object-spread": "./plugins/no-conditional-empty-object-spread.grit"
       },

@@ -13,7 +13,9 @@ try {
 try {
   doSomething();
 } catch (e) {
-  // intentionally ignored: non-critical
+  // biome-ignore-start lint/plugin/noComments: non-critical
+  // intentionally ignored
+  // biome-ignore-end lint/plugin/noComments: non-critical
   notify(e);
 }
 

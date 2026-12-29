@@ -154,6 +154,10 @@ test_pass() {
   fi
 }
 
+log_all "--- no-comments ---"
+test_fail "tests/fail/no-comments.ts" "Comments are not allowed." 4
+test_pass "tests/pass/no-comments.ts"
+
 log_all "--- no-inline-imports ---"
 test_fail "tests/fail/no-inline-imports.tsx" "All imports should be at the top of the file"
 test_pass "tests/pass/no-inline-imports.tsx"
@@ -287,6 +291,7 @@ done
 rule_count=$(find "$ROOT/plugins" \( -name '*.grit' -o -name '*.ts' \) | wc -l | tr -d ' ')
 test_package "manifest exports every rule" "{\"plugins\":[${all_rules%,}]}" "inspect plugins" "enables $rule_count plugin rules" 1
 test_package "presets/recommended" '{"plugins":["@aliou/biome-plugins/presets/recommended"]}' "lint --max-diagnostics=none violations.ts" "Emojis are not allowed" 1
+test_package "Packaged Biome plugins work" '{"plugins":["@aliou/biome-plugins/no-comments"]}' "lint --max-diagnostics=none violations.ts" "Comments are not allowed." 1
 test_package "configs/base ignores .pi and .agents" '{"extends":["@aliou/biome-plugins/configs/base"]}' "lint --max-diagnostics=none ." "Emojis are not allowed" 2
 test_package "configs/strict" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Replace \`Reflect.get\`" 1
 test_package "configs/strict flags js import extensions" '{"extends":["@aliou/biome-plugins/configs/strict"]}' "lint --max-diagnostics=none violations.ts" "Remove the .js extension" 1

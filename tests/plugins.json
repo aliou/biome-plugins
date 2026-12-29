@@ -1,6 +1,7 @@
 {
   "$schema": "../node_modules/@biomejs/biome/configuration_schema.json",
   "plugins": [
+    "../plugins/no-comments.ts",
     "../plugins/no-inline-imports.grit",
     "../plugins/no-interpolated-classname.grit",
     "../plugins/phosphor-icon-suffix.grit",
