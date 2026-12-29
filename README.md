@@ -1,6 +1,6 @@
 # biome-plugins
 
-Custom Biome lint rules written as GritQL plugins, plus shared Biome configs that enable them. Requires Biome 2.6.4 or later.
+Custom Biome plugins written in GritQL or TypeScript, plus shared configs that enable them. Requires Biome 2.6.4 or later.
 
 ## Install
 
@@ -60,7 +60,7 @@ Every rule is also shipped as an individual plugin. Enable presets or single rul
 }
 ```
 
-A single rule entry is the rule name, without the `.grit` extension: `@aliou/biome-plugins/no-homedir`. Each rule's description lives next to its `.grit` file in the [`plugins/`](./plugins) directory. Do not list a rule that an enabled preset already includes: Biome reports it twice.
+A single rule entry is the rule name, without its file extension: `@aliou/biome-plugins/no-homedir`. Each rule's description lives next to its plugin file in the [`plugins/`](./plugins) directory. Do not list a rule that an enabled preset already includes: Biome reports it twice.
 
 | Preset | Use when |
 | --- | --- |

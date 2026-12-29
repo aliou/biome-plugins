@@ -1,6 +1,6 @@
 ---
 name: setting-up-biome-plugins
-description: Adopts @aliou/biome-plugins in a project's biome.json. Use when extending its shared configs, enabling its presets or rules, scoping them to files, migrating from ./node_modules/.../*.grit plugin paths, or rewriting its suppression comments. Requires Biome 2.6.4 or later.
+description: Adopts @aliou/biome-plugins in a project's biome.json. Use when extending its shared configs, enabling its presets or rules, scoping them to files, migrating from direct plugin paths, or rewriting its suppression comments. Requires Biome 2.6.4 or later.
 ---
 
 # Setting up @aliou/biome-plugins
@@ -76,11 +76,11 @@ Most rules only report. Five ship an unsafe fix, applied with `biome check --wri
 
 `biome lint --suppress` (Biome 2.6.9+) also works for plugin rules and writes the `// biome-ignore lint/plugin/@aliou/biome-plugins/<name>: ...` comment for you.
 
-## Migrate from .grit paths
+## Migrate from direct plugin paths
 
 Projects set up before Biome 2.6 list files such as `./node_modules/@aliou/biome-plugins/plugins/no-emojis.grit`.
 
-1. Replace the `plugins` list with a config in `extends`, or with presets and rules. Remove every `.grit` path: a rule loaded through a path and through a preset reports twice.
+1. Replace the `plugins` list with a config in `extends`, or with presets and rules. Remove every direct plugin path: a rule loaded through a path and through a preset reports twice.
 2. Remove settings the config already sets.
 3. Rewrite suppressions. `lint/plugin/<name>` does not match rules loaded through the package:
 

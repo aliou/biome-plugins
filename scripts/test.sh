@@ -279,10 +279,12 @@ test_pass "tests/pass/no-pnpm-only-protocols.json"
 log_all "--- package ---"
 setup_consumer
 all_rules=""
-for grit in "$ROOT"/plugins/*.grit; do
-  all_rules="$all_rules\"@aliou/biome-plugins/$(basename "$grit" .grit)\","
+for plugin in "$ROOT"/plugins/*.grit "$ROOT"/plugins/*.ts; do
+  [ -e "$plugin" ] || continue
+  filename="${plugin##*/}"
+  all_rules="$all_rules\"@aliou/biome-plugins/${filename%.*}\","
 done
-rule_count=$(find "$ROOT/plugins" -name '*.grit' | wc -l | tr -d ' ')
+rule_count=$(find "$ROOT/plugins" \( -name '*.grit' -o -name '*.ts' \) | wc -l | tr -d ' ')
 test_package "manifest exports every rule" "{\"plugins\":[${all_rules%,}]}" "inspect plugins" "enables $rule_count plugin rules" 1
 test_package "presets/recommended" '{"plugins":["@aliou/biome-plugins/presets/recommended"]}' "lint --max-diagnostics=none violations.ts" "Emojis are not allowed" 1
 test_package "configs/base ignores .pi and .agents" '{"extends":["@aliou/biome-plugins/configs/base"]}' "lint --max-diagnostics=none ." "Emojis are not allowed" 2

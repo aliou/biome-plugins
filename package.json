@@ -1,7 +1,7 @@
 {
   "name": "@aliou/biome-plugins",
   "version": "0.20.0",
-  "description": "Custom Biome lint rules written as GritQL plugins",
+  "description": "Custom Biome plugins and shared configs",
   "license": "MIT",
   "keywords": [
     "biome",
@@ -29,6 +29,8 @@
     ]
   },
   "scripts": {
+    "lint": "biome check plugins",
+    "typecheck": "tsc",
     "test": "bash scripts/test.sh"
   },
   "publishConfig": {
@@ -36,7 +38,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
-    "@changesets/cli": "^2.29.8"
+    "@biomejs/runtime": "^2.6.12",
+    "@changesets/cli": "^2.29.8",
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "@biomejs/biome": ">=2.6.4"
