@@ -1,9 +1,8 @@
 node_modules/
 .pi/settings.json
 
-# direnv / pre-commit
+# direnv
 .direnv/
 result
 result-*
-.pre-commit-config.yaml
 

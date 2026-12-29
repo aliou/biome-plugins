@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    lockfile:
+      glob: "{package.json,pnpm-lock.yaml}"
+      run: pnpm install --frozen-lockfile --ignore-scripts
+    lint:
+      run: pnpm lint
+    typecheck:
+      run: pnpm typecheck
+    test:
+      run: pnpm test
